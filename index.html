@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f5ef">
-  <meta name="description" content="A flexible GATE 2028 Chemical Engineering study planner with daily goals, revision tracking, calendar progress, and a weighted syllabus.">
+  <meta name="description" content="A GATE 2028 Chemical Engineering lecture planner based on the Parakram batch schedule, with daily lecture tracking and backlog management.">
   <title>GATE CH 2028 Study Planner</title>
   <link rel="stylesheet" href="index.css">
   <script src="index.js" defer></script>
@@ -26,22 +26,32 @@
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">Your preparation, made manageable</p>
-        <h1 id="page-title">One focused session at a time.</h1>
-        <p class="hero-copy">A balanced, weightage-based plan that adapts when life gets in the way. Study two subjects on weekdays, revisit finished topics on weekends, and reserve the final stretch for mock tests.</p>
+        <p class="eyebrow">Parakram GATE 2028 · Chemical</p>
+        <h1 id="page-title">Two lectures, steady progress.</h1>
+        <p class="hero-copy">Follow the lecture date ranges from your batch planner, work through overdue subjects at your own pace, and mark two lecture slots every calendar day. The first slot prioritizes backlog; the second follows the scheduled subject.</p>
       </section>
 
       <section class="stats" id="stats" aria-label="Study plan summary"></section>
 
-      <section id="today-section" aria-label="Today's study plan">
+      <section id="today-section" aria-label="Daily lecture plan">
         <div class="card today-card" id="today" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="backlog-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="backlog-title">Past-subject backlog</h2>
+            <p class="section-kicker">Mark a subject complete when you have caught up. Until then it gets the first daily lecture slot.</p>
+          </div>
+        </div>
+        <div class="card syllabus-card" id="backlog"></div>
       </section>
 
       <section class="section" aria-labelledby="calendar-title">
         <div class="section-heading">
           <div>
             <h2 id="calendar-title">Your calendar</h2>
-            <p class="section-kicker">Select a day to see its plan or logged progress.</p>
+            <p class="section-kicker">Select any date to review or update its two lecture slots.</p>
           </div>
         </div>
         <div class="card calendar-card">
@@ -59,11 +69,10 @@
           </div>
           <div class="calendar-grid" id="calendar-grid" role="group" aria-label="Days in the selected month"></div>
           <div class="legend" aria-label="Calendar legend">
-            <span class="legend-item"><i class="legend-dot complete"></i>Goal met</span>
-            <span class="legend-item"><i class="legend-dot partial"></i>Partly done</span>
-            <span class="legend-item"><i class="legend-dot missed"></i>Missed</span>
+            <span class="legend-item"><i class="legend-dot complete"></i>2 lectures done</span>
+            <span class="legend-item"><i class="legend-dot partial"></i>1 lecture done</span>
+            <span class="legend-item"><i class="legend-dot missed"></i>Past · not logged</span>
             <span class="legend-item"><i class="legend-dot today-dot"></i>Today</span>
-            <span class="legend-item"><i class="legend-dot round"></i>Revision or mock day</span>
           </div>
           <div class="day-detail" id="day-detail" aria-live="polite"></div>
         </div>
@@ -72,8 +81,8 @@
       <section class="section" aria-labelledby="syllabus-title">
         <div class="section-heading">
           <div>
-            <h2 id="syllabus-title">Syllabus by weightage</h2>
-            <p class="section-kicker">Topic-level progress updates as you log study hours.</p>
+            <h2 id="syllabus-title">Complete lecture schedule</h2>
+            <p class="section-kicker">Subject start and end dates transcribed from the attached PDF.</p>
           </div>
         </div>
         <div class="card syllabus-card" id="syllabus"></div>
@@ -81,41 +90,17 @@
 
       <section class="section" aria-labelledby="settings-title">
         <details class="card settings">
-          <summary id="settings-title">Plan settings &amp; simulator</summary>
+          <summary id="settings-title">Planner options</summary>
           <div class="settings-content">
-            <div class="control-grid">
-              <label class="control-field">Plan start date
-                <input type="date" id="start-date">
-              </label>
-              <label class="control-field">Plan end date
-                <input type="date" id="end-date">
-              </label>
-              <label class="control-field">Base weekday goal
-                <input type="number" id="base-hours" min="1" max="8" step="0.5">
-              </label>
-              <div class="button-row">
-                <button id="apply-plan" type="button">Apply &amp; restart</button>
-                <button class="button-secondary" id="reset-progress" type="button">Clear progress</button>
-              </div>
-            </div>
-            <div class="control-grid">
-              <label class="control-field">Simulate days
-                <input type="number" id="simulation-days" min="1" max="270" step="1" value="30">
-                <span>Maximum 270 days per run</span>
-              </label>
-              <label class="control-field">Chance of missing a day
-                <input type="number" id="miss-chance" min="0" max="100" step="1" value="25">
-                <span>Percentage chance in the simulation</span>
-              </label>
-              <div class="button-row">
-                <button class="button-secondary" id="simulate" type="button">Run simulation</button>
-              </div>
+            <p class="section-kicker">The date ranges follow the PDF. Daily lecture checkmarks and backlog completion are saved in this browser.</p>
+            <div class="button-row settings-actions">
+              <button class="button-danger" id="reset-progress" type="button">Clear progress</button>
             </div>
           </div>
         </details>
       </section>
     </main>
-    <footer class="site-note">Your progress is saved in this browser. Download a backup to keep a copy.</footer>
+    <footer class="site-note">Lecture dates follow the PDF. Backlog completion is manual because the PDF does not include lecture counts.</footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>

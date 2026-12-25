@@ -275,7 +275,7 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .day.is-complete { background: color-mix(in srgb, var(--green) 17%, var(--surface)); color: var(--green); }
 .day.is-partial { background: color-mix(in srgb, var(--amber) 20%, var(--surface)); color: var(--amber); }
 .day.is-missed { background: color-mix(in srgb, var(--red) 16%, var(--surface)); color: var(--red); }
-.day.is-round { border-radius: 50%; }
+.day.is-unlogged { background: color-mix(in srgb, var(--amber) 13%, var(--surface)); color: var(--amber); }
 .legend { flex-wrap: wrap; gap: 10px 18px; margin-top: 16px; color: var(--muted); font-size: 11px; }
 .legend-item { gap: 6px; }
 .legend-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--surface-soft); }
@@ -287,6 +287,32 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .day-detail { min-height: 73px; margin-top: 16px; padding: 13px 15px; border-radius: 12px; background: var(--surface-soft); }
 .day-detail strong { display: block; margin-bottom: 3px; font-size: 13px; }
 .day-detail p { margin: 0; color: var(--muted); font-size: 12px; }
+
+.lecture-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.lecture-slot { display: flex; min-width: 0; align-items: flex-start; gap: 12px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); cursor: pointer; }
+.lecture-slot input[type="checkbox"] { width: 19px; min-width: 19px; height: 19px; min-height: 19px; margin: 2px 0 0; padding: 0; accent-color: var(--accent); }
+.lecture-slot-copy { display: grid; min-width: 0; gap: 5px; }
+.lecture-slot-copy .focus-label { margin: 0; }
+.lecture-slot-copy strong { overflow-wrap: anywhere; font-size: 14px; }
+.lecture-slot.is-done { border-color: color-mix(in srgb, var(--green) 48%, var(--line)); background: color-mix(in srgb, var(--green) 9%, var(--surface)); }
+.lecture-slot.is-done strong { color: var(--green); }
+.backlog-summary { margin-bottom: 9px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.backlog-row, .schedule-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.backlog-row:first-of-type, .schedule-row:first-child { border-top: 0; }
+.backlog-row > div { display: grid; gap: 3px; }
+.backlog-row strong, .schedule-row strong { font-size: 13px; }
+.backlog-row span, .schedule-row > span { color: var(--muted); font-size: 11px; }
+.backlog-row:first-of-type { border-top: 0; }
+.backlog-row button { min-height: 35px; padding: 7px 10px; font-size: 11px; }
+.backlog-row.is-done strong { color: var(--green); }
+.empty-state { margin: 10px 0; color: var(--muted); font-size: 13px; }
+.schedule-list { padding: 4px 0; }
+.schedule-state { padding: 4px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--muted); font-size: 10px; white-space: nowrap; }
+.schedule-state.state-backlog { background: color-mix(in srgb, var(--amber) 17%, var(--surface)); color: var(--amber); }
+.schedule-state.state-backlog-complete { background: color-mix(in srgb, var(--green) 15%, var(--surface)); color: var(--green); }
+.schedule-state.state-in-progress { background: var(--accent-soft); color: var(--accent); }
+.schedule-state.state-flex { background: var(--surface-soft); color: var(--muted); }
+.settings-actions { margin-top: 14px; }
 
 .syllabus-card { padding: 5px 20px; }
 .syllabus-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 15px 0 7px; color: var(--muted); font-size: 11px; }
@@ -348,6 +374,12 @@ button:disabled { opacity: .48; cursor: not-allowed; }
   .control-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
   .button-row { grid-column: 1 / -1; }
   .button-row button { flex: 1; }
+  .lecture-list { grid-template-columns: 1fr; }
+  .backlog-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .backlog-row > div { grid-column: 1 / -1; }
+  .schedule-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .schedule-row > span { grid-column: 1; }
+  .schedule-state { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
